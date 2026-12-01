@@ -1,1 +1,1 @@
-Money Manager Using springCore
+Money Manager Using springboot
