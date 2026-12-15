@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 public class CategoryDTO {
 
     private Long id;
-    private String name;
+    private Long name;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String profileId;
