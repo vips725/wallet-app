@@ -8,6 +8,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
+
+//what advantage grpc provides which json or http dont also what exactly is proto i got to know what u r doing what does it do    ,, gent no longer needs PostgreSQL credentials or a database connection. It only needs access to Solana RPC and the central gRPC service.  what code did u write or what did u use to make it do this   ,,,,,,,,
+//1. he agent collects a batch.
+//2. The central server temporarily goes offline.
+//3. The agent tries three times and fails.  this entire workflow with codebase explain me ok                      place the existing src/main.rs comp   aslo this was 134 line code it got to 34 how this deduction in code and no error 
+
 import java.util.Map;
 
 @RestController
