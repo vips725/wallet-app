@@ -13,3 +13,4 @@ public interface IncomeRepository extends JpaRepository<IncomeEntity, Long> {
 
     Optional<IncomeEntity> findByIdAndProfile_Id(Long id, Long profileId);
 }
+    

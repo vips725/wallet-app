@@ -1,8 +1,10 @@
 
 package com.vipul.Vipul.pos.system.configuration;
 
-import com.vipul.Vipul.pos.system.service.AppUserDetailsService;
 import com.vipul.Vipul.pos.system.security.JwtRequestFilter;
+import com.vipul.Vipul.pos.system.service.AppUserDetailsService;
+
+import jakarta.servlet.DispatcherType;
 
 import lombok.RequiredArgsConstructor;
 
@@ -54,6 +56,17 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Allow Spring Boot error dispatches.
+                        // This prevents the real application exception
+                        // from being hidden behind a second 403.
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+
+                        // Allow the error endpoint itself.
+                        .requestMatchers("/error").permitAll()
+
+                        // Public endpoints
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/register"
@@ -80,6 +93,7 @@ public class SecurityConfig {
                                 "/**"
                         ).permitAll()
 
+                        // All other endpoints require JWT authentication.
                         .anyRequest().authenticated()
                 )
 
@@ -91,10 +105,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Prevent Spring Boot from registering the JWT filter
-    // separately in the servlet container.
-    // It should execute through Spring Security only.
-
+    // Register JWT filter only inside Spring Security.
     @Bean
     public FilterRegistrationBean<JwtRequestFilter>
     jwtRequestFilterRegistration() {

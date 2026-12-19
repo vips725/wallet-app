@@ -10,30 +10,26 @@ public class VipulPosSystemApplication {
 
 	public static void main(String[] args) {
 
+		System.out.println("Working dir: " + System.getProperty("user.dir"));
+
 		Dotenv dotenv = Dotenv.configure()
-				.directory(".")
+				.directory(System.getProperty("user.dir"))
 				.ignoreIfMissing()
 				.load();
 
-		String username = dotenv.get(
-				"BREVO_SMTP_USERNAME",
-				System.getenv("BREVO_SMTP_USERNAME")
-		);
+		String username = get(dotenv, "BREVO_SMTP_USERNAME");
+		String password = get(dotenv, "BREVO_SMTP_PASSWORD");
+		String fromEmail = get(dotenv, "BREVO_FROM_EMAIL");
 
-		String password = dotenv.get(
-				"BREVO_SMTP_PASSWORD",
-				System.getenv("BREVO_SMTP_PASSWORD")
-		);
+		StringBuilder missing = new StringBuilder();
+		if (username == null) missing.append("BREVO_SMTP_USERNAME ");
+		if (password == null) missing.append("BREVO_SMTP_PASSWORD ");
+		if (fromEmail == null) missing.append("BREVO_FROM_EMAIL ");
 
-		String fromEmail = dotenv.get(
-				"BREVO_FROM_EMAIL",
-				System.getenv("BREVO_FROM_EMAIL")
-		);
-
-		if (username == null || password == null || fromEmail == null) {
+		if (missing.length() > 0) {
 			throw new IllegalStateException(
-					"Missing Brevo SMTP configuration. Check your .env file."
-			);
+					"Missing Brevo config: " + missing
+							+ "| Looked for .env in: " + System.getProperty("user.dir"));
 		}
 
 		System.setProperty("BREVO_SMTP_USERNAME", username);
@@ -41,5 +37,13 @@ public class VipulPosSystemApplication {
 		System.setProperty("BREVO_FROM_EMAIL", fromEmail);
 
 		SpringApplication.run(VipulPosSystemApplication.class, args);
+	}
+
+	private static String get(Dotenv dotenv, String key) {
+		String value = dotenv.get(key);
+		if (value == null || value.isBlank()) {
+			value = System.getenv(key);
+		}
+		return (value == null || value.isBlank()) ? null : value;
 	}
 }
