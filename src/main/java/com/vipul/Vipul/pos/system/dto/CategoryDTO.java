@@ -1,11 +1,10 @@
+
 package com.vipul.Vipul.pos.system.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -13,11 +12,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-
 public class CategoryDTO {
 
     private Long id;
-    private Long name;
+    private String name;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String profileId;

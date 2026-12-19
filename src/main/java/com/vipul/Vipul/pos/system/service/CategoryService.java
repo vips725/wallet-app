@@ -1,11 +1,10 @@
-package com.vipul.Vipul.pos.system.service;
 
+package com.vipul.Vipul.pos.system.service;
 
 import com.vipul.Vipul.pos.system.dto.CategoryDTO;
 import com.vipul.Vipul.pos.system.entity.CategoryEntity;
 import com.vipul.Vipul.pos.system.entity.ProfileEntity;
 import com.vipul.Vipul.pos.system.repository.CategoryRepository;
-import com.vipul.Vipul.pos.system.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,39 +15,48 @@ import org.springframework.web.server.ResponseStatusException;
 public class CategoryService {
 
     private final ProfileService profileService;
-    private final CategoryService categoryService;
     private final CategoryRepository categoryRepository;
-    
-    public CategoryDTO saveCategory(CategoryDTO categoryDTO){
+
+    public CategoryDTO saveCategory(CategoryDTO categoryDTO) {
+
         ProfileEntity profile = profileService.getCurrentProfile();
-        //if alraedy exist krta hai toh
-        if(categoryRepository.existsByNameAndProfile(String.valueOf(categoryDTO.getName()),profile.getId())){
-            throw new ResponseStatusException(HttpStatus.CONFLICT,"Category with this name already exist");
+
+        if (categoryRepository.existsByNameAndProfile_Id(
+                categoryDTO.getName(),
+                profile.getId())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Category already exists"
+            );
         }
-        CategoryEntity newCategory = toEntity(categoryDTO,profile);
-        newCategory = categoryRepository.save(newCategory);
-        return toDTO(newCategory);
-    }
-    //helper functions
-    private CategoryEntity toEntity(CategoryDTO categoryDTO, ProfileEntity profile) {
-        return CategoryEntity.builder()
-                .name(String.valueOf(Long.valueOf(String.valueOf(categoryDTO.getName()))))
+
+        CategoryEntity category = CategoryEntity.builder()
+                .name(categoryDTO.getName())
                 .icon(categoryDTO.getIcon())
-                .profile(profile)
                 .type(categoryDTO.getType())
+                .profile(profile)
                 .build();
+
+        CategoryEntity savedCategory = categoryRepository.save(category);
+
+        return toDTO(savedCategory);
     }
 
     private CategoryDTO toDTO(CategoryEntity entity) {
+
         return CategoryDTO.builder()
                 .id(entity.getId())
-                .profileId(String.valueOf(entity.getProfile() != null
-                        ? entity.getProfile().getId()
-                        : null))
-                .name(Long.valueOf(entity.getName()))
+                .name(entity.getName())
                 .icon(entity.getIcon())
                 .type(entity.getType())
+                .profileId(
+                        entity.getProfile() != null
+                                ? String.valueOf(entity.getProfile().getId())
+                                : null
+                )
+                .createdAt(entity.getCreatedAt())
+                .updatedAt(entity.getUpdatedAt())
                 .build();
     }
-
 }
