@@ -1,3 +1,4 @@
+
 package com.vipul.Vipul.pos.system;
 
 import io.github.cdimascio.dotenv.Dotenv;
@@ -10,37 +11,35 @@ public class VipulPosSystemApplication {
 	public static void main(String[] args) {
 
 		Dotenv dotenv = Dotenv.configure()
-				.directory("./Vipul-pos-system")
+				.directory(".")
+				.ignoreIfMissing()
 				.load();
 
-		String username = dotenv.get("BREVO_SMTP_USERNAME");
-		String password = dotenv.get("BREVO_SMTP_PASSWORD");
-		String fromEmail = dotenv.get("BREVO_FROM_EMAIL");
-
-		// Debug: never print the actual SMTP password
-		System.out.println("SMTP username = " + username);
-		System.out.println("SMTP password loaded = "
-				+ (password != null && !password.isBlank()));
-		System.out.println("From email = " + fromEmail);
-
-		System.setProperty(
+		String username = dotenv.get(
 				"BREVO_SMTP_USERNAME",
-				username
+				System.getenv("BREVO_SMTP_USERNAME")
 		);
 
-		System.setProperty(
+		String password = dotenv.get(
 				"BREVO_SMTP_PASSWORD",
-				password
+				System.getenv("BREVO_SMTP_PASSWORD")
 		);
 
-		System.setProperty(
+		String fromEmail = dotenv.get(
 				"BREVO_FROM_EMAIL",
-				fromEmail
+				System.getenv("BREVO_FROM_EMAIL")
 		);
 
-		SpringApplication.run(
-				VipulPosSystemApplication.class,
-				args
-		);
+		if (username == null || password == null || fromEmail == null) {
+			throw new IllegalStateException(
+					"Missing Brevo SMTP configuration. Check your .env file."
+			);
+		}
+
+		System.setProperty("BREVO_SMTP_USERNAME", username);
+		System.setProperty("BREVO_SMTP_PASSWORD", password);
+		System.setProperty("BREVO_FROM_EMAIL", fromEmail);
+
+		SpringApplication.run(VipulPosSystemApplication.class, args);
 	}
 }

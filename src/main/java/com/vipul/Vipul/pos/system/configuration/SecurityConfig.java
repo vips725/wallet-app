@@ -5,17 +5,24 @@ import com.vipul.Vipul.pos.system.service.AppUserDetailsService;
 import com.vipul.Vipul.pos.system.security.JwtRequestFilter;
 
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.http.HttpMethod;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
@@ -32,8 +39,11 @@ public class SecurityConfig {
 
         http
                 .csrf(AbstractHttpConfigurer::disable)
+
                 .cors(cors -> {})
+
                 .formLogin(AbstractHttpConfigurer::disable)
+
                 .httpBasic(AbstractHttpConfigurer::disable)
 
                 .sessionManagement(session ->
@@ -43,11 +53,33 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/register").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/activate").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/health", "/status").permitAll()
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/register"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/login"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/activate"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/health",
+                                "/status"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.OPTIONS,
+                                "/**"
+                        ).permitAll()
+
                         .anyRequest().authenticated()
                 )
 
@@ -57,6 +89,23 @@ public class SecurityConfig {
                 );
 
         return http.build();
+    }
+
+    // Prevent Spring Boot from registering the JWT filter
+    // separately in the servlet container.
+    // It should execute through Spring Security only.
+
+    @Bean
+    public FilterRegistrationBean<JwtRequestFilter>
+    jwtRequestFilterRegistration() {
+
+        FilterRegistrationBean<JwtRequestFilter> registration =
+                new FilterRegistrationBean<>();
+
+        registration.setFilter(jwtRequestFilter);
+        registration.setEnabled(false);
+
+        return registration;
     }
 
     @Bean
