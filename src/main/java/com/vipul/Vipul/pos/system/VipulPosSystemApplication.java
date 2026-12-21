@@ -2,48 +2,51 @@
 package com.vipul.Vipul.pos.system;
 
 import io.github.cdimascio.dotenv.Dotenv;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 public class VipulPosSystemApplication {
 
 	public static void main(String[] args) {
 
-		System.out.println("Working dir: " + System.getProperty("user.dir"));
-
 		Dotenv dotenv = Dotenv.configure()
-				.directory(System.getProperty("user.dir"))
+				.directory(".")
 				.ignoreIfMissing()
 				.load();
 
-		String username = get(dotenv, "BREVO_SMTP_USERNAME");
-		String password = get(dotenv, "BREVO_SMTP_PASSWORD");
-		String fromEmail = get(dotenv, "BREVO_FROM_EMAIL");
+		String username = dotenv.get(
+				"BREVO_SMTP_USERNAME",
+				System.getenv("BREVO_SMTP_USERNAME")
+		);
 
-		StringBuilder missing = new StringBuilder();
-		if (username == null) missing.append("BREVO_SMTP_USERNAME ");
-		if (password == null) missing.append("BREVO_SMTP_PASSWORD ");
-		if (fromEmail == null) missing.append("BREVO_FROM_EMAIL ");
+		String password = dotenv.get(
+				"BREVO_SMTP_PASSWORD",
+				System.getenv("BREVO_SMTP_PASSWORD")
+		);
 
-		if (missing.length() > 0) {
+		String fromEmail = dotenv.get(
+				"BREVO_FROM_EMAIL",
+				System.getenv("BREVO_FROM_EMAIL")
+		);
+
+		if (username == null || password == null || fromEmail == null) {
 			throw new IllegalStateException(
-					"Missing Brevo config: " + missing
-							+ "| Looked for .env in: " + System.getProperty("user.dir"));
+					"Missing Brevo SMTP configuration. Check your .env file."
+			);
 		}
 
 		System.setProperty("BREVO_SMTP_USERNAME", username);
 		System.setProperty("BREVO_SMTP_PASSWORD", password);
 		System.setProperty("BREVO_FROM_EMAIL", fromEmail);
 
-		SpringApplication.run(VipulPosSystemApplication.class, args);
-	}
-
-	private static String get(Dotenv dotenv, String key) {
-		String value = dotenv.get(key);
-		if (value == null || value.isBlank()) {
-			value = System.getenv(key);
-		}
-		return (value == null || value.isBlank()) ? null : value;
+		SpringApplication.run(
+				VipulPosSystemApplication.class,
+				args
+		);
 	}
 }
+
