@@ -1,16 +1,25 @@
+
 package com.vipul.Vipul.pos.system.contorller;
 
-
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
-@RequestMapping({"/status" , "/health"})
 public class HomeController {
 
-    @GetMapping
-    public String healthCheck(){
-        return "Application is running";
+    @GetMapping("/")
+    public ResponseEntity<Map<String, String>> home() {
+
+        return ResponseEntity.ok(
+                Map.of(
+                        "application", "Money Manager API",
+                        "status", "Running",
+                        "message", "Backend deployed successfully!"
+                )
+        );
     }
 }
+

@@ -1,8 +1,8 @@
 
 package com.vipul.Vipul.pos.system.configuration;
 
-import com.vipul.Vipul.pos.system.security.JwtRequestFilter;
 import com.vipul.Vipul.pos.system.service.AppUserDetailsService;
+import com.vipul.Vipul.pos.system.security.JwtRequestFilter;
 
 import jakarta.servlet.DispatcherType;
 
@@ -56,17 +56,21 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow Spring Boot error dispatches.
-                        // This prevents the real application exception
-                        // from being hidden behind a second 403.
+                        // Allow Spring error dispatches
                         .dispatcherTypeMatchers(
                                 DispatcherType.ERROR
                         ).permitAll()
 
-                        // Allow the error endpoint itself.
-                        .requestMatchers("/error").permitAll()
+                        // Public homepage
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/",
+                                "/error",
+                                "/health",
+                                "/status"
+                        ).permitAll()
 
-                        // Public endpoints
+                        // Public authentication endpoints
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/register"
@@ -82,18 +86,13 @@ public class SecurityConfig {
                                 "/activate"
                         ).permitAll()
 
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/health",
-                                "/status"
-                        ).permitAll()
-
+                        // Allow CORS preflight requests
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
                         ).permitAll()
 
-                        // All other endpoints require JWT authentication.
+                        // Protect everything else
                         .anyRequest().authenticated()
                 )
 
@@ -105,7 +104,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Register JWT filter only inside Spring Security.
+    // Prevent duplicate servlet-container registration
     @Bean
     public FilterRegistrationBean<JwtRequestFilter>
     jwtRequestFilterRegistration() {
