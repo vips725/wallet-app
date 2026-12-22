@@ -1,6 +1,7 @@
 .git
-../.idea
+.idea
 *.iml
 .env
 .env.*
 !.env.example
+target/
