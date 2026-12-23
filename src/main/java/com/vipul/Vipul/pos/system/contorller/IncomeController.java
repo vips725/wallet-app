@@ -1,6 +1,7 @@
 
 package com.vipul.Vipul.pos.system.contorller;
 
+import jakarta.validation.Valid;
 import com.vipul.Vipul.pos.system.dto.IncomeDTO;
 import com.vipul.Vipul.pos.system.service.IncomeService;
 
@@ -21,7 +22,7 @@ public class IncomeController {
 
     @PostMapping
     public ResponseEntity<IncomeDTO> saveIncome(
-            @RequestBody IncomeDTO incomeDTO) {
+            @Valid @RequestBody IncomeDTO incomeDTO) {
 
         IncomeDTO savedIncome =
                 incomeService.saveIncome(incomeDTO);
@@ -51,7 +52,7 @@ public class IncomeController {
     @PutMapping("/{id}")
     public ResponseEntity<IncomeDTO> updateIncome(
             @PathVariable Long id,
-            @RequestBody IncomeDTO incomeDTO) {
+            @Valid @RequestBody IncomeDTO incomeDTO) {
 
         return ResponseEntity.ok(
                 incomeService.updateIncome(id, incomeDTO)

@@ -1,5 +1,6 @@
 package com.vipul.Vipul.pos.system.contorller;
 
+import jakarta.validation.Valid;
 import com.vipul.Vipul.pos.system.dto.AuthDTO;
 import com.vipul.Vipul.pos.system.dto.ProfileDTO;
 import com.vipul.Vipul.pos.system.service.ProfileService;
@@ -25,7 +26,7 @@ public class ProfileController {
 
     @PostMapping("/register")
     public ResponseEntity<ProfileDTO> registerProfile(
-            @RequestBody ProfileDTO profileDTO
+            @Valid @RequestBody ProfileDTO profileDTO
     ) {
         ProfileDTO registeredProfile =
                 profileService.registerProfile(profileDTO);
@@ -55,31 +56,18 @@ public class ProfileController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, Object>> login(
-            @RequestBody AuthDTO authDTO
-    ) {
-
+    public ResponseEntity<Map<String, Object>> login(@RequestBody AuthDTO authDTO) {
         try {
-
+            // Check the password first, so inactive status is only shown to the account owner
+            Map<String, Object> response = profileService.authenticateAndGenerateToken(authDTO);
             if (!profileService.isAccountActive(authDTO.getEmail())) {
-                return ResponseEntity
-                        .status(HttpStatus.FORBIDDEN)
-                        .body(Map.of(
-                                "message",
-                                "Account is not active, Please activate the account first"
-                        ));
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(Map.of("message", "Account is not active. Please activate it first."));
             }
-
-            Map<String, Object> response =
-                    profileService.authenticateAndGenerateToken(authDTO);
-
             return ResponseEntity.ok(response);
-
-        } catch (Exception e) {
-
-            return ResponseEntity
-                    .status(HttpStatus.BAD_REQUEST)
-                    .body(null);
+        } catch (org.springframework.security.core.AuthenticationException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of("message", "Wrong email or password"));
         }
     }
 }

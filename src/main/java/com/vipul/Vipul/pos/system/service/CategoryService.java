@@ -1,6 +1,7 @@
 
 package com.vipul.Vipul.pos.system.service;
 
+import java.util.List;
 import com.vipul.Vipul.pos.system.dto.CategoryDTO;
 import com.vipul.Vipul.pos.system.entity.CategoryEntity;
 import com.vipul.Vipul.pos.system.entity.ProfileEntity;
@@ -41,6 +42,37 @@ public class CategoryService {
         CategoryEntity savedCategory = categoryRepository.save(category);
 
         return toDTO(savedCategory);
+    }
+
+    public List<CategoryDTO> getCategories() {
+        Long profileId = profileService.getCurrentProfile().getId();
+        return categoryRepository.findByProfile_Id(profileId).stream().map(this::toDTO).toList();
+    }
+
+    public CategoryDTO updateCategory(Long id, CategoryDTO dto) {
+        CategoryEntity category = findOwn(id);
+        Long profileId = profileService.getCurrentProfile().getId();
+        if (!category.getName().equalsIgnoreCase(dto.getName())
+                && categoryRepository.existsByNameAndProfile_Id(dto.getName(), profileId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Category already exists");
+        }
+        category.setName(dto.getName());
+        category.setIcon(dto.getIcon());
+        return toDTO(categoryRepository.save(category));
+    }
+
+    public void deleteCategory(Long id) {
+        try {
+            categoryRepository.delete(findOwn(id));
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Category is used by entries or a budget");
+        }
+    }
+
+    private CategoryEntity findOwn(Long id) {
+        Long profileId = profileService.getCurrentProfile().getId();
+        return categoryRepository.findByIdAndProfile_Id(id, profileId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
     }
 
     private CategoryDTO toDTO(CategoryEntity entity) {

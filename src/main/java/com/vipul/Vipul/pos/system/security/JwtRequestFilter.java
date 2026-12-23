@@ -31,17 +31,11 @@ public class JwtRequestFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
-        System.out.println("\n========== JWT DEBUG ==========");
-        System.out.println("Request: " + request.getMethod()
-                + " " + request.getRequestURI());
 
         String authHeader = request.getHeader("Authorization");
 
-        System.out.println("Authorization header present: "
-                + (authHeader != null));
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            System.out.println("FAILED: Bearer token missing.");
             filterChain.doFilter(request, response);
             return;
         }
@@ -51,16 +45,13 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         try {
             String email = jwtUtil.extractUsername(jwt);
 
-            System.out.println("JWT subject successfully extracted.");
 
             UserDetails userDetails =
                     userDetailsService.loadUserByUsername(email);
 
-            System.out.println("User successfully loaded.");
 
             boolean valid = jwtUtil.validateToken(jwt, userDetails);
 
-            System.out.println("JWT validation result: " + valid);
 
             if (valid) {
                 UsernamePasswordAuthenticationToken authentication =
@@ -78,23 +69,15 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
 
-                System.out.println("Authentication successfully set: "
-                        + SecurityContextHolder.getContext()
-                        .getAuthentication().isAuthenticated());
             } else {
-                System.out.println("FAILED: JWT validation returned false.");
                 SecurityContextHolder.clearContext();
             }
 
         } catch (Exception e) {
-            System.out.println("JWT AUTHENTICATION FAILED: "
-                    + e.getClass().getSimpleName()
-                    + " - " + e.getMessage());
 
             SecurityContextHolder.clearContext();
         }
 
-        System.out.println("========== END JWT DEBUG ==========\n");
 
         filterChain.doFilter(request, response);
     }

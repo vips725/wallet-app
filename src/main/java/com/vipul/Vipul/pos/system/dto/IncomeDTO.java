@@ -1,6 +1,7 @@
 
 package com.vipul.Vipul.pos.system.dto;
 
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,14 +19,18 @@ public class IncomeDTO {
 
     private Long id;
 
+    @NotBlank(message = "Name is required")
     private String name;
 
+    @NotNull(message = "Amount is required") @Positive(message = "Amount must be more than zero")
     private BigDecimal amount;
 
     private String icon;
 
+    @NotNull(message = "Date is required")
     private LocalDate incomeDate;
 
+    @NotNull(message = "Category is required")
     private Long categoryId;
 
     private String categoryName;

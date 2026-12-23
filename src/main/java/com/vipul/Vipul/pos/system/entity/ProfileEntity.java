@@ -33,6 +33,8 @@ public class ProfileEntity {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
     private String activationToken;
+    private String resetToken;
+    private LocalDateTime resetExpiry;
 
     @PrePersist
     public void prePersist(){

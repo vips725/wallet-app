@@ -54,6 +54,10 @@ public class SecurityConfig {
                         )
                 )
 
+                // A missing or expired token answers 401 instead of 403
+                .exceptionHandling(errors -> errors.authenticationEntryPoint(
+                        new org.springframework.security.web.authentication.HttpStatusEntryPoint(
+                                org.springframework.http.HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
 
                         // Allow Spring error dispatches
@@ -70,6 +74,8 @@ public class SecurityConfig {
                                 "/status"
                         ).permitAll()
 
+                        .requestMatchers(HttpMethod.HEAD, "/").permitAll()
+
                         // Public authentication endpoints
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -85,6 +91,9 @@ public class SecurityConfig {
                                 HttpMethod.GET,
                                 "/activate"
                         ).permitAll()
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/forgot-password", "/reset-password", "/resend-activation").permitAll()
 
                         // Allow CORS preflight requests
                         .requestMatchers(

@@ -1,6 +1,7 @@
 
 package com.vipul.Vipul.pos.system.contorller;
 
+import jakarta.validation.Valid;
 import com.vipul.Vipul.pos.system.dto.ExpenseDTO;
 import com.vipul.Vipul.pos.system.service.ExpenseService;
 
@@ -22,7 +23,7 @@ public class ExpenseController {
 
     @PostMapping
     public ResponseEntity<ExpenseDTO> saveExpense(
-            @RequestBody ExpenseDTO expenseDTO) {
+            @Valid @RequestBody ExpenseDTO expenseDTO) {
 
         ExpenseDTO savedExpense =
                 expenseService.saveExpense(expenseDTO);
@@ -52,7 +53,7 @@ public class ExpenseController {
     @PutMapping("/{id}")
     public ResponseEntity<ExpenseDTO> updateExpense(
             @PathVariable Long id,
-            @RequestBody ExpenseDTO expenseDTO) {
+            @Valid @RequestBody ExpenseDTO expenseDTO) {
 
         return ResponseEntity.ok(
                 expenseService.updateExpense(id, expenseDTO)
