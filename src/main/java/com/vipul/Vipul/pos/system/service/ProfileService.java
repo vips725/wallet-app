@@ -31,7 +31,7 @@ public class ProfileService {
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
 
-    @Value("${BACKEND_URL:http://localhost:5000}")
+    @Value("${BACKEND_URL:https://wallet-app-yt81.onrender.com}")
     private String backendUrl;
 
     // If the email fails to send, the new account is rolled back
