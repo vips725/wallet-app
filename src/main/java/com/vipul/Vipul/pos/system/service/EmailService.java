@@ -1,41 +1,87 @@
+
 package com.vipul.Vipul.pos.system.service;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.client.RestClientException;
+
+import java.util.List;
+import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    private final RestClient brevoClient;
+    private final String apiKey;
+    private final String fromEmail;
 
-    @Value("${BREVO_FROM_EMAIL}")
-    private String fromEmail;
+    public EmailService(
+            @Value("${BREVO_API_KEY:}") String apiKey,
+            @Value("${BREVO_FROM_EMAIL}") String fromEmail
+    ) {
+        this.apiKey = apiKey;
+        this.fromEmail = fromEmail;
+
+        this.brevoClient = RestClient.builder()
+                .baseUrl("https://api.brevo.com")
+                .build();
+    }
 
     public void sendEmail(String to, String subject, String body) {
 
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "BREVO_API_KEY is missing from environment variables."
+            );
+        }
+
+        Map<String, Object> payload = Map.of(
+                "sender", Map.of(
+                        "name", "Money Manager",
+                        "email", fromEmail
+                ),
+                "to", List.of(
+                        Map.of("email", to)
+                ),
+                "subject", subject,
+                "textContent", body
+        );
+
         try {
 
-            SimpleMailMessage message = new SimpleMailMessage();
+            brevoClient.post()
+                    .uri("/v3/smtp/email")
+                    .header("api-key", apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .body(payload)
+                    .retrieve()
+                    .toBodilessEntity();
 
-            message.setFrom(fromEmail);
-            message.setTo(to);
-            message.setSubject(subject);
-            message.setText(body);
+            System.out.println(
+                    "Email sent successfully to: " + to
+            );
 
-            mailSender.send(message);
+        } catch (RestClientResponseException e) {
 
-            System.out.println("Email sent successfully to: " + to);
+            System.err.println(
+                    "Brevo API HTTP error: " + e.getStatusCode()
+            );
 
-        } catch (Exception e) {
-
-            e.printStackTrace();
+            System.err.println(e.getResponseBodyAsString());
 
             throw new RuntimeException(
-                    "Email sending failed: " + e.getMessage(),
+                    "Brevo email failed: " + e.getResponseBodyAsString(),
+                    e
+            );
+
+        } catch (RestClientException e) {
+
+            throw new RuntimeException(
+                    "Brevo connection failed: " + e.getMessage(),
                     e
             );
         }
