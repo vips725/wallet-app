@@ -18,8 +18,9 @@ public class VipulPosSystemApplication {
 				.ignoreIfMissing()
 				.load();
 
-		// Load existing Brevo API key
-		String brevoApiKey = get(dotenv, "BREVO_API_KEY");
+		// Load Brevo configuration
+		String smtpUsername = get(dotenv, "BREVO_SMTP_USERNAME");
+		String smtpPassword = get(dotenv, "BREVO_SMTP_PASSWORD");
 		String fromEmail = get(dotenv, "BREVO_FROM_EMAIL");
 
 		// Load PostgreSQL configuration
@@ -31,23 +32,27 @@ public class VipulPosSystemApplication {
 		String activeProfile = get(dotenv, "SPRING_PROFILES_ACTIVE");
 		String jwtSecret = get(dotenv, "JWT_SECRET");
 
-		// Validate Brevo API configuration
-		if (isMissing(brevoApiKey) || isMissing(fromEmail)) {
+		// Validate Brevo configuration
+		if (isMissing(smtpUsername)
+				|| isMissing(smtpPassword)
+				|| isMissing(fromEmail)) {
+
 			throw new IllegalStateException(
-					"Missing Brevo API configuration."
+					"Missing Brevo SMTP configuration."
 			);
 		}
 
-		// Make Brevo API configuration available to Spring
-		System.setProperty("BREVO_API_KEY", brevoApiKey);
+		// Set Brevo properties
+		System.setProperty("BREVO_SMTP_USERNAME", smtpUsername);
+		System.setProperty("BREVO_SMTP_PASSWORD", smtpPassword);
 		System.setProperty("BREVO_FROM_EMAIL", fromEmail);
 
-		// Activate profile
+		// Activate the profile BEFORE SpringApplication.run()
 		if (!isMissing(activeProfile)) {
 			System.setProperty("spring.profiles.active", activeProfile);
 		}
 
-		// PostgreSQL configuration
+		// Make PostgreSQL configuration available to Spring
 		if (!isMissing(dbUrl)) {
 			System.setProperty("SPRING_DATASOURCE_URL", dbUrl);
 		}
@@ -60,12 +65,11 @@ public class VipulPosSystemApplication {
 			System.setProperty("SPRING_DATASOURCE_PASSWORD", dbPassword);
 		}
 
-		// JWT configuration
 		if (!isMissing(jwtSecret)) {
 			System.setProperty("JWT_SECRET", jwtSecret);
 		}
 
-		// Validate production configuration
+		// Validate PostgreSQL configuration when using prod
 		if ("prod".equals(activeProfile)) {
 
 			if (isMissing(dbUrl)
@@ -87,9 +91,6 @@ public class VipulPosSystemApplication {
 
 		System.out.println("JWT secret configured: "
 				+ !isMissing(jwtSecret));
-
-		System.out.println("Brevo API key configured: "
-				+ !isMissing(brevoApiKey));
 
 		SpringApplication.run(
 				VipulPosSystemApplication.class,
