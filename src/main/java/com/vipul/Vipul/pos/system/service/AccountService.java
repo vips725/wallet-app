@@ -19,7 +19,7 @@ public class AccountService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
 
-    @Value("${BACKEND_URL:http://localhost:5000}")
+    @Value("${BACKEND_URL: https://wallet-app-yt81.onrender.com}")
     private String backendUrl;
 
     public void forgotPassword(String email) {
