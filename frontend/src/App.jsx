@@ -1,3 +1,4 @@
+import HomePage from './pages/HomePage';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from './components/AppLayout';
 import { useAuth } from './context/AuthContext';
@@ -30,7 +31,7 @@ function NotFound() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<RootRedirect />} />
+        <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
       <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
       <Route path="/forgot" element={<GuestRoute><ForgotPage /></GuestRoute>} />
