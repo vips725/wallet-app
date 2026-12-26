@@ -1,8 +1,18 @@
 import { Link } from 'react-router-dom';
 import Art from '../components/Art';
 import { useAuth } from '../context/AuthContext';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+const heroStagger = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+};
+const heroItem = {
+    hidden: { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+};
 
 const EMAIL = 'vipsviper2@gmail.com';
 const faqs = [
@@ -29,6 +39,7 @@ function Towers({ side }) {
 
 export default function HomePage() {
     const { isAuthenticated } = useAuth();
+    const reduceMotion = useReducedMotion();
     return (
         <div className="home">
             <nav className="home-nav">
@@ -36,18 +47,25 @@ export default function HomePage() {
                 <div><a href="#top">Home</a><a href="#about">About us</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a></div>
                 <Link className="button button-secondary" to={isAuthenticated ? '/dashboard' : '/login'}>{isAuthenticated ? 'Dashboard' : 'Sign in'}</Link>
             </nav>
-            <header className="hero" id="top">
+            <motion.header className="hero" id="top" variants={heroStagger} initial={reduceMotion ? false : 'hidden'} animate="show">
                 <Towers side="left" /><Towers side="right" />
-                <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>Creating clarity</motion.h1>
-                <p>For every rupee you earn and spend</p>
-                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }}><Button asChild size="lg"><Link to={isAuthenticated ? '/dashboard' : '/register'}>{isAuthenticated ? 'Open dashboard' : 'Get started'}</Link></Button></motion.div>
-                <motion.div className="showcase" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
-                    <div className="float-card">Salary received<strong>+₹65,000</strong><small>Sample entry</small></div>
+                <motion.h1 variants={heroItem}>Creating clarity</motion.h1>
+                <motion.p variants={heroItem}>For every rupee you earn and spend</motion.p>
+                <motion.div variants={heroItem}>
+                    <Button asChild size="lg" className="hero-cta">
+                        <Link to={isAuthenticated ? '/dashboard' : '/register'}>
+                            <span>{isAuthenticated ? 'Open dashboard' : 'Get started'}</span>
+                            <ArrowRight className="hero-cta-arrow" aria-hidden="true" />
+                        </Link>
+                    </Button>
+                </motion.div>
+                <motion.div className="showcase" variants={heroItem}>
+                    <motion.div className="float-card" animate={reduceMotion ? undefined : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>Salary received<strong>+₹65,000</strong><small>Sample entry</small></motion.div>
                     <Art />
-                    <div className="float-card dark">Food budget<strong>72% used</strong><span className="meter"><i style={{ width: '72%' }} /></span></div>
+                    <motion.div className="float-card dark" animate={reduceMotion ? undefined : { y: [0, 8, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}>Food budget<strong>72% used</strong><span className="meter"><i style={{ width: '72%' }} /></span></motion.div>
                 </motion.div>
                 <a href="#about" className="scroll-cue" aria-label="Scroll down"><i /></a>
-            </header>
+            </motion.header>
             <div className="ribbon" aria-hidden="true">✦ Income ✦ Expenses ✦ Budgets ✦ Categories ✦ Charts ✦ CSV export ✦</div>
             <section id="about">
                 <h2><mark>About</mark> us</h2>

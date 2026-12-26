@@ -614,3 +614,15 @@ body{font-feature-settings:"ss01" on}
   .quick-add{padding:0 14px}
   .data-table{min-width:620px}
 }
+
+/* Hero CTA — premium lime sweep hover, neo-brutalist ink shadow */
+.hero-cta{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),color .25s ease}
+.hero-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green,#b9ff66);transform:translateX(-101%);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.hero-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 7px 0 var(--ink);color:var(--ink)}
+.hero-cta:hover::before{transform:translateX(0)}
+.hero-cta:active{transform:translateY(1px) scale(.99);box-shadow:0 2px 0 var(--ink);transition-duration:.08s}
+.hero-cta:focus-visible{outline:none;box-shadow:0 7px 0 var(--ink),0 0 0 3px #fff,0 0 0 6px #6fbf1d}
+.hero-cta-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+.hero .float-card{animation:none;will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-cta,.hero-cta::before,.hero-cta-arrow{transition:none}.hero-cta:hover{transform:none}}
