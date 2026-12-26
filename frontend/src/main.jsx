@@ -11,7 +11,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <App />
-        <Toaster position="top-right" toastOptions={{ duration: 3200 }} />
+        <Toaster position="top-right" toastOptions={{ duration: 3200, style: { background: 'rgba(6,35,26,.85)', color: '#ecfdf5', border: '1px solid rgba(255,255,255,.2)', borderRadius: 16, backdropFilter: 'blur(18px)', fontFamily: 'Manrope, sans-serif', fontWeight: 600 } }} />
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>,

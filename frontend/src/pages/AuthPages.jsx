@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { errorMessage } from '../api/http';
 import { authApi, accountApi } from '../api/services';
 import Art from '../components/Art';
+import { Input } from '@/components/ui/input';
 
 function AuthFrame({ children, mode }) {
   return (
@@ -42,8 +43,8 @@ export function LoginPage() {
 
   return <AuthFrame mode="login"><div className="auth-kicker">WELCOME BACK</div><h2>Sign in to your<br /><span>account.</span></h2><p className="auth-subtitle">Pick up right where you left off.</p>
     <form className="auth-form" onSubmit={submit}>
-      <label>Email address</label><div className="input-with-icon"><Mail size={17} /><input type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
-      <label>Password</label><div className="input-with-icon"><LockKeyhole size={17} /><input type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required /><button type="button" className="field-action" onClick={() => setShowPassword((value) => !value)} aria-label="Toggle password visibility">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+      <label>Email address</label><div className="input-with-icon"><Mail size={17} /><Input type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
+      <label>Password</label><div className="input-with-icon"><LockKeyhole size={17} /><Input type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required /><button type="button" className="field-action" onClick={() => setShowPassword((value) => !value)} aria-label="Toggle password visibility">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
       <button className="button button-primary auth-submit" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} /></button>
     </form>
     <div className="auth-switch"><Link to="/forgot">Forgot password or no activation email?</Link></div>
@@ -77,9 +78,9 @@ export function RegisterPage() {
 
   return <AuthFrame mode="register"><div className="auth-kicker">START WITH CLARITY</div><h2>Create your<br /><span>account.</span></h2><p className="auth-subtitle">A better relationship with money starts here.</p>
     <form className="auth-form" onSubmit={submit}>
-      <label>Full name</label><div className="input-with-icon"><UserRound size={17} /><input autoComplete="name" placeholder="Your name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required /></div>
-      <label>Email address</label><div className="input-with-icon"><Mail size={17} /><input type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
-      <label>Password</label><div className="input-with-icon"><LockKeyhole size={17} /><input type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="8+ characters, letter and number" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={8} /><button type="button" className="field-action" onClick={() => setShowPassword((value) => !value)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+      <label>Full name</label><div className="input-with-icon"><UserRound size={17} /><Input autoComplete="name" placeholder="Your name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required /></div>
+      <label>Email address</label><div className="input-with-icon"><Mail size={17} /><Input type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
+      <label>Password</label><div className="input-with-icon"><LockKeyhole size={17} /><Input type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="8+ characters, letter and number" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={8} /><button type="button" className="field-action" onClick={() => setShowPassword((value) => !value)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
       <button className="button button-primary auth-submit" disabled={loading}>{loading ? 'Creating account…' : 'Create account'} <ArrowRight size={17} /></button>
     </form>
     <div className="auth-switch">Already have an account? <Link to="/login">Sign in <ArrowRight size={14} /></Link></div>
@@ -105,7 +106,7 @@ export function ForgotPage() {
   const [form, setForm] = useState({ email: '', token: '', newPassword: '' });
   const [sent, setSent] = useState(false);
   const run = async (call, after) => { try { toast.success((await call).message); after?.(); } catch (e) { toast.error(errorMessage(e)); } };
-  const input = (key, label, type = 'text') => <label className="field">{label}<input type={type} required value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value.trim() })} /></label>;
+  const input = (key, label, type = 'text') => <label className="field">{label}<Input type={type} required value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value.trim() })} /></label>;
   return <AuthFrame mode="login"><h2>Reset your password</h2>
     <form className="auth-form" onSubmit={(e) => { e.preventDefault(); sent ? run(accountApi.reset({ token: form.token, newPassword: form.newPassword }), () => navigate('/login')) : run(accountApi.forgot(form.email), () => setSent(true)); }}>
       {sent ? <>{input('token', 'Reset code from your email')}{input('newPassword', 'New password', 'password')}</> : input('email', 'Email address', 'email')}
