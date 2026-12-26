@@ -1,17 +1,25 @@
 import * as React from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-// shadcn/ui badge — Moneta theme
+
+// shadcn/ui badge, themed to Moneta's lime + ink identity
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold [&_svg]:size-3',
-  { variants: { variant: {
-      default: 'border-white/20 bg-white/10 text-white',
-      ink: 'border-[#dde5e0] bg-[#eef3f0] text-[#33463d]',
-      outline: 'border-[#c6d2cb] bg-transparent text-[#33463d]',
-      muted: 'border-transparent bg-[#eef3f0] text-[#5c6b66]',
-  } }, defaultVariants: { variant: 'default' } },
+  'inline-flex items-center gap-1.5 rounded-full border border-[#191a23] px-2.5 py-1 text-[11px] font-semibold transition-colors [&_svg]:size-3',
+  {
+    variants: {
+      variant: {
+        default: 'bg-[#b9ff66] text-[#191a23]',
+        ink: 'bg-[#191a23] text-white',
+        outline: 'bg-white text-[#191a23]',
+        muted: 'border-transparent bg-[#f3f3f3] text-[#5d5f6b]',
+      },
+    },
+    defaultVariants: { variant: 'default' },
+  },
 );
+
 function Badge({ className, variant, ...props }) {
   return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
+
 export { Badge, badgeVariants };

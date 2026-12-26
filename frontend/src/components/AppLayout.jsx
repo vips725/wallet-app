@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  ArrowDownLeft, ArrowLeftRight, ArrowUpRight,
+  ArrowDownLeft, ArrowLeftRight, ArrowUpRight, ChartNoAxesCombined,
   CircleHelp, Command, LayoutDashboard, LogOut, Mail, Menu, Plus, Settings2,
   Tags, WalletCards, X,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Separator } from '@/components/ui/separator';
 import { reminderApi } from '../api/services';
 import { errorMessage } from '../api/http';
 import { useAuth } from '../context/AuthContext';
@@ -38,6 +36,7 @@ export default function AppLayout() {
   const { user, logout } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const page = titleMap[location.pathname] || ['Your workspace', 'Manage your money with clarity.'];
   const displayName = user?.fullName || user?.name || user?.email?.split('@')[0] || 'Your account';
@@ -54,7 +53,7 @@ export default function AppLayout() {
           </NavLink>
         ))}
       </nav>
-      <div className="sidebar-bottom"><Separator className="mb-3" />
+      <div className="sidebar-bottom">
         <div className="sidebar-tip"><div className="tip-icon"><WalletCards size={17} /></div><strong>Small steps add up.</strong><p>Build a better money habit, one day at a time.</p><span>YOUR MONEY, YOUR PACE</span></div>
         <button className="nav-link sidebar-help" onClick={() => window.open(import.meta.env.VITE_API_BASE_URL || 'https://wallet-app-yt81.onrender.com/', '_blank', 'noopener,noreferrer')}><CircleHelp size={17} /><span>Backend status</span></button>
         <button className="nav-link" onClick={() => logout()}><LogOut size={17} /><span>Sign out</span></button>
@@ -72,19 +71,12 @@ export default function AppLayout() {
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-divider">/</span><strong>{page[0]}</strong></div>
           <div className="topbar-actions">
             <span className="today-label">{new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date())}</span>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="profile-trigger" aria-label="Open profile menu">
-                  <span className="avatar">{initials}</span><span className="profile-name">{displayName}</span><span className="chevron">⌄</span>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel className="profile-menu-user"><strong>{displayName}</strong><span>{user?.email || 'Signed in'}</span></DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={async () => { try { toast.success((await reminderApi.send()).message); } catch (e) { toast.error(errorMessage(e, 'Could not send the reminder.')); } }}><Mail size={16} /> Email me a reminder</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => logout()}><LogOut size={16} /> Sign out</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="profile-wrap">
+              <button className="profile-trigger" onClick={() => setProfileOpen((value) => !value)}>
+                <span className="avatar">{initials}</span><span className="profile-name">{displayName}</span><span className="chevron">⌄</span>
+              </button>
+              {profileOpen && <div className="profile-menu"><div className="profile-menu-user"><strong>{displayName}</strong><span>{user?.email || 'Signed in'}</span></div><button onClick={async () => { setProfileOpen(false); try { toast.success((await reminderApi.send()).message); } catch (e) { toast.error(errorMessage(e, 'Could not send the reminder.')); } }}><Mail size={16} /> Email me a reminder</button><button onClick={() => { setProfileOpen(false); logout(); }}><LogOut size={16} /> Sign out</button></div>}
+            </div>
           </div>
         </header>
         <div className="page-content">
@@ -95,13 +87,6 @@ export default function AppLayout() {
         </div>
         <footer className="app-footer"><span>© {new Date().getFullYear()} Moneta</span><span>Made for mindful money habits <span className="footer-heart">✳</span></span></footer>
       </main>
-      <nav className="bottom-nav" aria-label="Primary">
-        {links.slice(0, 5).map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>
-            <Icon size={20} strokeWidth={1.9} /><span>{label === 'Overview' ? 'Home' : label}</span>
-          </NavLink>
-        ))}
-      </nav>
       {quickOpen && <div className="quick-popover-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setQuickOpen(false)}><div className="quick-popover"><div className="quick-popover-head"><strong>What would you like to add?</strong><button className="icon-button" onClick={() => setQuickOpen(false)}><X size={17} /></button></div><NavLink to="/income?add=1" onClick={() => setQuickOpen(false)}><span className="quick-choice-icon income"><ArrowDownLeft size={18} /></span><span><strong>New income</strong><small>Record money received</small></span></NavLink><NavLink to="/expenses?add=1" onClick={() => setQuickOpen(false)}><span className="quick-choice-icon expense"><ArrowUpRight size={18} /></span><span><strong>New expense</strong><small>Record money spent</small></span></NavLink></div></div>}
     </div>
   );

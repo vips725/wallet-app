@@ -4,7 +4,6 @@ import AppLayout from './components/AppLayout';
 import { useAuth } from './context/AuthContext';
 import { ForgotPage, ActivatePage, LoginPage, RegisterPage } from './pages/AuthPages';
 import { lazy, Suspense } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
 const BudgetsPage = lazy(() => import('./pages/BudgetsPage'));
@@ -32,7 +31,7 @@ function NotFound() {
 
 export default function App() {
   return (
-    <Suspense fallback={<div style={{ margin: 32 }}><Skeleton className="h-64 w-full" /></div>}>
+    <Suspense fallback={<div className="table-skeleton" style={{ margin: 32 }} />}>
     <Routes>
         <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
