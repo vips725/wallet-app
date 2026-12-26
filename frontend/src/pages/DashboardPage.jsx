@@ -8,6 +8,8 @@ import { asArray, categoryName, dateLabel, money, monthKey, normalizeCategory, n
 import { errorMessage } from '../api/http';
 import Art from '../components/Art';
 import StatCard from '../components/StatCard';
+import { motion } from 'motion/react';
+import { Badge } from '@/components/ui/badge';
 
 const COLORS = ['#8ddb2f', '#191a23', '#b9ff66', '#6b6d7a', '#4f8a10', '#c9cad1'];
 
@@ -70,17 +72,17 @@ export default function DashboardPage() {
   return (
     <div className="dashboard-stack">
       {alerts.map((b) => <Link to="/budgets" className="budget-alert" key={b.id}>{b.categoryName}: {b.status === 'OVER' ? 'over budget' : 'near the limit'} ({b.percentUsed}% used)</Link>)}
-      <section className="welcome-banner">
-        <div className="welcome-copy"><div className="welcome-pill"><span className="pulse-dot" /> YOUR MONEY AT A GLANCE</div><h2>{firstName ? `Good to see you, ${firstName}.` : 'Make room for better money habits.'}</h2><p>Every number tells a story. Here's how yours is looking.</p></div>
+      <motion.section className="welcome-banner" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+        <div className="welcome-copy"><Badge className="mb-4"><span className="pulse-dot" /> Your money at a glance</Badge><h2>{firstName ? `Good to see you, ${firstName}.` : 'Make room for better money habits.'}</h2><p>Every number tells a story. Here's how yours is looking.</p></div>
         <Art />
         <div className="welcome-balance"><span>AVAILABLE BALANCE</span><strong>{money(balance)}</strong><small><Activity size={13} /> Based on your recorded activity</small></div>
-      </section>
+      </motion.section>
 
       <div className="stats-grid">
-        <StatCard label="Total income" value={money(totalIncome)} note={`${incomes.length} recorded entries`} icon={ArrowDownLeft} tone="green" />
-        <StatCard label="Total expenses" value={money(totalExpense)} note={`${expenses.length} recorded entries`} icon={ArrowUpRight} tone="peach" />
-        <StatCard label="Net balance" value={money(balance)} note="Income minus expenses" icon={Wallet} tone="blue" />
-        <StatCard label="Spending ratio" value={`${expenseShare}%`} note="Expenses as a share of income" icon={CircleDollarSign} tone="violet" />
+        <StatCard label="Total income" value={money(totalIncome)} note={`${incomes.length} recorded entries`} icon={ArrowDownLeft} tone="green" index={0} />
+        <StatCard label="Total expenses" value={money(totalExpense)} note={`${expenses.length} recorded entries`} icon={ArrowUpRight} tone="peach" index={1} />
+        <StatCard label="Net balance" value={money(balance)} note="Income minus expenses" icon={Wallet} tone="blue" index={2} />
+        <StatCard label="Spending ratio" value={`${expenseShare}%`} note="Expenses as a share of income" icon={CircleDollarSign} tone="violet" index={3} />
       </div>
 
       <div className="dashboard-grid-main">

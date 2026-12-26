@@ -3,11 +3,12 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from './components/AppLayout';
 import { useAuth } from './context/AuthContext';
 import { ForgotPage, ActivatePage, LoginPage, RegisterPage } from './pages/AuthPages';
-import DashboardPage from './pages/DashboardPage';
-import TransactionsPage from './pages/TransactionsPage';
-import BudgetsPage from './pages/BudgetsPage';
-import AccountPage from './pages/AccountPage';
-import CategoriesPage from './pages/CategoriesPage';
+import { lazy, Suspense } from 'react';
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
+const BudgetsPage = lazy(() => import('./pages/BudgetsPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -30,6 +31,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <Suspense fallback={<div className="table-skeleton" style={{ margin: 32 }} />}>
     <Routes>
         <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
@@ -47,5 +49,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   );
 }

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import Art from '../components/Art';
 import { useAuth } from '../context/AuthContext';
+import { motion } from 'motion/react';
+import { Button } from '@/components/ui/button';
 
 const EMAIL = 'vipsviper2@gmail.com';
 const faqs = [
@@ -36,14 +38,14 @@ export default function HomePage() {
             </nav>
             <header className="hero" id="top">
                 <Towers side="left" /><Towers side="right" />
-                <h1>Creating clarity</h1>
+                <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>Creating clarity</motion.h1>
                 <p>For every rupee you earn and spend</p>
-                <Link className="button button-primary" to={isAuthenticated ? '/dashboard' : '/register'}>{isAuthenticated ? 'Open dashboard' : 'Get started'}</Link>
-                <div className="showcase">
+                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }}><Button asChild size="lg"><Link to={isAuthenticated ? '/dashboard' : '/register'}>{isAuthenticated ? 'Open dashboard' : 'Get started'}</Link></Button></motion.div>
+                <motion.div className="showcase" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
                     <div className="float-card">Salary received<strong>+₹65,000</strong><small>Sample entry</small></div>
                     <Art />
                     <div className="float-card dark">Food budget<strong>72% used</strong><span className="meter"><i style={{ width: '72%' }} /></span></div>
-                </div>
+                </motion.div>
                 <a href="#about" className="scroll-cue" aria-label="Scroll down"><i /></a>
             </header>
             <div className="ribbon" aria-hidden="true">✦ Income ✦ Expenses ✦ Budgets ✦ Categories ✦ Charts ✦ CSV export ✦</div>

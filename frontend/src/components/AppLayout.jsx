@@ -6,6 +6,8 @@ import {
   Tags, WalletCards, X,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { motion } from 'motion/react';
+import { Button } from '@/components/ui/button';
 import { reminderApi } from '../api/services';
 import { errorMessage } from '../api/http';
 import { useAuth } from '../context/AuthContext';
@@ -79,9 +81,9 @@ export default function AppLayout() {
         </header>
         <div className="page-content">
           <div className="page-heading"><div><span className="eyebrow">YOUR FINANCIAL SPACE</span><h1>{page[0]}</h1><p>{page[1]}</p></div>
-            <button className="button button-primary quick-add" onClick={() => setQuickOpen(true)}><Plus size={17} /> Quick add</button>
+            <Button className="quick-add" onClick={() => setQuickOpen(true)}><Plus size={17} /> Quick add</Button>
           </div>
-          <Outlet />
+          <motion.div key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}><Outlet /></motion.div>
         </div>
         <footer className="app-footer"><span>© {new Date().getFullYear()} Moneta</span><span>Made for mindful money habits <span className="footer-heart">✳</span></span></footer>
       </main>
