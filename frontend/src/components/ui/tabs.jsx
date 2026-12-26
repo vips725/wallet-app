@@ -1,15 +1,15 @@
 import * as React from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { cn } from '@/lib/utils';
-// shadcn/ui tabs — glass segmented control
+// shadcn/ui tabs — Moneta segmented control
 const Tabs = TabsPrimitive.Root;
 const TabsList = React.forwardRef(({ className, ...props }, ref) => (
-  <TabsPrimitive.List ref={ref} className={cn('inline-flex h-11 items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[.07] p-1 text-emerald-100/70 backdrop-blur-md', className)} {...props} />
+  <TabsPrimitive.List ref={ref} className={cn('inline-flex h-10 items-center justify-center gap-1 rounded-[10px] border border-[#dde5e0] bg-[#eef3f0] p-1 text-[#5c6b66]', className)} {...props} />
 ));
 TabsList.displayName = TabsPrimitive.List.displayName;
 const TabsTrigger = React.forwardRef(({ className, ...props }, ref) => (
   <TabsPrimitive.Trigger ref={ref} className={cn(
-    'inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300/70 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-lime-300 data-[state=active]:text-emerald-950 data-[state=active]:shadow-[0_6px_18px_rgba(163,230,53,.35)] cursor-pointer',
+    'inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00684a]/40 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white data-[state=active]:text-[#12211b] data-[state=active]:shadow-sm cursor-pointer',
     className)} {...props} />
 ));
 TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;

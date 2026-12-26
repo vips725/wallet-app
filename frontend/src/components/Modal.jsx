@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
-// App modal built on shadcn/ui Dialog (Radix): focus trap, Esc, aria — glass themed.
+// App modal built on shadcn/ui Dialog (Radix): focus trap, Esc, aria — Moneta theme.
 export default function Modal({ open, title, onClose, children, wide = false }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>

@@ -5,7 +5,6 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { errorMessage } from '../api/http';
 import { authApi, accountApi } from '../api/services';
-import Art from '../components/Art';
 import { Input } from '@/components/ui/input';
 
 function AuthFrame({ children, mode }) {
@@ -14,7 +13,7 @@ function AuthFrame({ children, mode }) {
       <div className="auth-left">
         <Link to="/login" className="brand-lockup auth-brand"><div className="brand-mark"><Command size={20} /></div><div><strong>moneta<span>.</span></strong><small>PERSONAL FINANCE</small></div></Link>
         <div className="auth-hero-copy"><span className="eyebrow">A LITTLE MORE CLARITY</span><h1>Know where every rupee goes</h1><p>Make thoughtful decisions with a calm, clear view of your everyday finances.</p><div className="auth-perks"><span><Check size={15} /> Know where it goes</span><span><Check size={15} /> See the bigger picture</span><span><Check size={15} /> Stay in control</span></div></div>
-        <Art /><div className="auth-left-foot"><span>MONETA / FINANCIAL CLARITY</span><span>01 — 0{mode === 'login' ? '1' : '2'}</span></div>
+<div className="auth-left-foot"><span>MONETA / FINANCIAL CLARITY</span><span>01 — 0{mode === 'login' ? '1' : '2'}</span></div>
       </div>
       <div className="auth-right"><div className="auth-form-wrap">{children}</div><div className="auth-right-foot">Secure access to your personal finance workspace.</div></div>
     </div>

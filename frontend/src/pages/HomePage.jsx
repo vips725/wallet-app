@@ -46,15 +46,14 @@ export default function HomePage() {
 
       <header className="hero" id="top">
         <motion.span className="hero-badge" {...rise(0)}><span className="pulse-dot" /> Personal finance, made clear</motion.span>
-        <motion.h1 {...rise(0.08)}>Creating <em>clarity</em> for every rupee</motion.h1>
-        <motion.p {...rise(0.16)}>Track income, expenses, categories and budgets in one calm, glassy workspace — so you always know where your money goes.</motion.p>
+        <motion.h1 {...rise(0.08)}>Your money, <em>clearly</em> organised</motion.h1>
+        <motion.p {...rise(0.16)}>Track income, expenses, categories and budgets in one place — and always know exactly where your money goes.</motion.p>
         <motion.div className="hero-actions" {...rise(0.24)}>
           <Button asChild size="lg"><Link to={isAuthenticated ? '/dashboard' : '/register'}>{isAuthenticated ? 'Open dashboard' : 'Get started'} <ArrowRight size={17} /></Link></Button>
           <Button asChild size="lg" variant="secondary"><a href="#about">See how it works</a></Button>
         </motion.div>
 
         <motion.div className="showcase" {...rise(0.34)}>
-          <div className="float-card left">Salary received<strong>+₹65,000</strong><small>Sample entry</small></div>
           <div className="glass-preview" aria-label="Sample Moneta dashboard preview">
             <div className="preview-top">
               <div><small>AVAILABLE BALANCE · SAMPLE</small><span className="preview-balance">₹84,250</span></div>
@@ -69,11 +68,8 @@ export default function HomePage() {
               {bars.map((h, i) => <i key={i} className={i % 3 === 2 ? 'spend' : ''} style={{ height: `${h}%` }} />)}
             </div>
           </div>
-          <div className="float-card right">Food budget<strong>72% used</strong><span className="meter"><i style={{ width: '72%' }} /></span></div>
         </motion.div>
       </header>
-
-      <div className="ribbon" aria-hidden="true">Income · Expenses · Budgets · Categories · Charts · CSV export</div>
 
       <motion.section id="about" {...reveal}>
         <h2><mark>About</mark> us</h2>
@@ -93,8 +89,8 @@ export default function HomePage() {
           <li><b>3</b><h3>Stay on track</h3><p>Check your charts, budgets and warnings whenever you like.</p></li>
         </ol>
         <p style={{ marginTop: 28, display: 'flex', alignItems: 'center', gap: 10, fontSize: 13 }}>
-          <ShieldCheck size={17} color="#b9ff66" /> Your data lives behind your own login — loaded live from the Moneta backend.
-          <Wallet size={17} color="#b9ff66" style={{ marginLeft: 8 }} /> Free to use.
+          <ShieldCheck size={17} color="#00684a" /> Your data lives behind your own login — loaded live from the Moneta backend.
+          <Wallet size={17} color="#00684a" style={{ marginLeft: 8 }} /> Free to use.
         </p>
       </motion.section>
 

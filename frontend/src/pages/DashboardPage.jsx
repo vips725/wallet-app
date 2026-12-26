@@ -6,15 +6,14 @@ import toast from 'react-hot-toast';
 import { dashboardApi, incomeApi, expenseApi, categoryApi, budgetApi } from '../api/services';
 import { asArray, categoryName, dateLabel, money, monthKey, normalizeCategory, normalizeTransaction, shortDate } from '../utils/format';
 import { errorMessage } from '../api/http';
-import Art from '../components/Art';
 import StatCard from '../components/StatCard';
 import { motion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useReducedMotion } from 'motion/react';
 
-const COLORS = ['#b9ff66', '#34d399', '#a3e635', '#6ee7b7', '#4ade80', '#d9f99d'];
-const tooltipStyle = { background: 'rgba(6,35,26,.92)', border: '1px solid rgba(255,255,255,.2)', borderRadius: 16, color: '#ecfdf5', backdropFilter: 'blur(16px)', fontVariantNumeric: 'tabular-nums' };
+const COLORS = ['#00684a', '#00a35c', '#66c28a', '#a8d967', '#3e4c59', '#c9ced6'];
+const tooltipStyle = { background: '#ffffff', border: '1px solid #dde5e0', borderRadius: 10, color: '#12211b', boxShadow: '0 8px 24px -12px rgba(18,33,27,.25)', fontVariantNumeric: 'tabular-nums', fontSize: 13 };
 
 function useCountUp(value, duration = 900) {
   const reduce = useReducedMotion();
@@ -98,7 +97,6 @@ export default function DashboardPage() {
       {alerts.map((b) => <Link to="/budgets" className="budget-alert" key={b.id}>{b.categoryName}: {b.status === 'OVER' ? 'over budget' : 'near the limit'} ({b.percentUsed}% used)</Link>)}
       <motion.section className="welcome-banner" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
         <div className="welcome-copy"><Badge className="mb-4"><span className="pulse-dot" /> Your money at a glance</Badge><h2>{firstName ? `Good to see you, ${firstName}.` : 'Make room for better money habits.'}</h2><p>Every number tells a story. Here's how yours is looking.</p></div>
-        <Art />
         <div className="welcome-balance"><span>AVAILABLE BALANCE</span><strong>{money(animatedBalance)}</strong><small><Activity size={13} /> Based on your recorded activity</small></div>
       </motion.section>
 
@@ -112,13 +110,13 @@ export default function DashboardPage() {
       <div className="dashboard-grid-main">
         <section className="panel trend-panel">
           <div className="panel-heading"><div><span className="eyebrow">CASH FLOW</span><h3>Income vs. expenses</h3><p>Monthly activity over the last six months</p></div><button className="icon-button refresh-button" title="Refresh data" onClick={() => load(true)}><RefreshCw size={17} /></button></div>
-          {loading ? <Skeleton className="h-[300px] w-full" /> : <div className="trend-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={monthly} margin={{ top: 12, right: 8, left: -15, bottom: 0 }} barGap={3}><CartesianGrid stroke="rgba(255,255,255,.1)" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: 'rgba(209,250,229,.55)', fontSize: 12 }} dy={10} /><YAxis axisLine={false} tickLine={false} tick={{ fill: 'rgba(209,250,229,.55)', fontSize: 11 }} tickFormatter={formatAxis} /><Tooltip cursor={{ fill: 'rgba(255,255,255,.06)' }} formatter={(value) => money(value)} contentStyle={tooltipStyle} itemStyle={{ color: '#ecfdf5' }} labelStyle={{ color: '#b9ff66', fontWeight: 700 }} /><Bar dataKey="income" name="Income" fill="#b9ff66" radius={[5, 5, 0, 0]} /><Bar dataKey="expense" name="Expenses" fill="rgba(253,164,175,.9)" radius={[5, 5, 0, 0]} /></BarChart></ResponsiveContainer></div>}
+          {loading ? <Skeleton className="h-[300px] w-full" /> : <div className="trend-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={monthly} margin={{ top: 12, right: 8, left: -15, bottom: 0 }} barGap={3}><CartesianGrid stroke="#e6ece8" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#8a9791', fontSize: 12 }} dy={10} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#8a9791', fontSize: 11 }} tickFormatter={formatAxis} /><Tooltip cursor={{ fill: '#f0f5f1' }} formatter={(value) => money(value)} contentStyle={tooltipStyle} itemStyle={{ color: '#12211b' }} labelStyle={{ color: '#00684a', fontWeight: 700 }} /><Bar dataKey="income" name="Income" fill="#00684a" radius={[4, 4, 0, 0]} /><Bar dataKey="expense" name="Expenses" fill="#d8a7a0" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div>}
           <div className="chart-legend"><span><i className="legend-dot income-dot" /> Income</span><span><i className="legend-dot expense-dot" /> Expenses</span></div>
         </section>
 
         <section className="panel category-panel">
           <div className="panel-heading"><div><span className="eyebrow">SPENDING BREAKDOWN</span><h3>Where it goes</h3><p>Expenses grouped by category</p></div></div>
-          {expenseByCategory.length ? <><div className="donut-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={expenseByCategory} dataKey="value" nameKey="name" innerRadius="67%" outerRadius="91%" paddingAngle={3} stroke="none">{expenseByCategory.map((entry, index) => <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />)}</Pie><Tooltip formatter={(value) => money(value)} contentStyle={tooltipStyle} itemStyle={{ color: '#ecfdf5' }} labelStyle={{ color: '#b9ff66', fontWeight: 700 }} /></PieChart></ResponsiveContainer><div className="donut-center"><strong>{money(totalExpense)}</strong><span>TOTAL SPENT</span></div></div><div className="category-legend">{expenseByCategory.slice(0, 4).map((entry, index) => <div key={entry.name}><span><i style={{ background: COLORS[index % COLORS.length] }} />{entry.name}</span><strong>{money(entry.value)}</strong></div>)}</div></> : <div className="empty-chart"><div className="empty-chart-icon"><CalendarDays size={21} /></div><strong>No spending data yet</strong><span>Add an expense to see your breakdown.</span></div>}
+          {expenseByCategory.length ? <><div className="donut-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={expenseByCategory} dataKey="value" nameKey="name" innerRadius="67%" outerRadius="91%" paddingAngle={3} stroke="none">{expenseByCategory.map((entry, index) => <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />)}</Pie><Tooltip formatter={(value) => money(value)} contentStyle={tooltipStyle} itemStyle={{ color: '#12211b' }} labelStyle={{ color: '#00684a', fontWeight: 700 }} /></PieChart></ResponsiveContainer><div className="donut-center"><strong>{money(totalExpense)}</strong><span>TOTAL SPENT</span></div></div><div className="category-legend">{expenseByCategory.slice(0, 4).map((entry, index) => <div key={entry.name}><span><i style={{ background: COLORS[index % COLORS.length] }} />{entry.name}</span><strong>{money(entry.value)}</strong></div>)}</div></> : <div className="empty-chart"><div className="empty-chart-icon"><CalendarDays size={21} /></div><strong>No spending data yet</strong><span>Add an expense to see your breakdown.</span></div>}
         </section>
       </div>
 

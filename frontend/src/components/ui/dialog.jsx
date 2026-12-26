@@ -2,23 +2,23 @@ import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-// shadcn/ui dialog — glass panel, spring-like entrance via CSS animation
+// shadcn/ui dialog — Moneta theme
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
-  <DialogPrimitive.Overlay ref={ref} className={cn('fixed inset-0 z-50 bg-emerald-950/60 backdrop-blur-sm data-[state=open]:animate-[fadeIn_.2s_ease] data-[state=closed]:animate-[fadeOut_.15s_ease]', className)} {...props} />
+  <DialogPrimitive.Overlay ref={ref} className={cn('fixed inset-0 z-50 bg-[#001e2b]/50 backdrop-blur-[2px] data-[state=open]:animate-[fadeIn_.2s_ease] data-[state=closed]:animate-[fadeOut_.15s_ease]', className)} {...props} />
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 const DialogContent = React.forwardRef(({ className, children, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content ref={ref} className={cn(
-      'fixed left-1/2 top-1/2 z-50 grid w-[calc(100vw-2rem)] max-w-lg [transform:translate(-50%,-50%)] gap-4 rounded-[28px] border border-white/20 bg-emerald-950/70 p-6 text-emerald-50 shadow-[0_30px_80px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.2)] backdrop-blur-2xl duration-200 data-[state=open]:animate-[dialogIn_.28s_cubic-bezier(.22,1,.36,1)] data-[state=closed]:animate-[fadeOut_.15s_ease] max-h-[calc(100dvh-2rem)] overflow-y-auto',
+      'fixed left-1/2 top-1/2 z-50 grid w-[calc(100vw-2rem)] max-w-lg [transform:translate(-50%,-50%)] gap-4 rounded-2xl border border-[#dde5e0] bg-white p-6 text-[#12211b] shadow-[0_24px_64px_-16px_rgba(0,30,43,.35)] duration-200 data-[state=open]:animate-[dialogIn_.28s_cubic-bezier(.22,1,.36,1)] data-[state=closed]:animate-[fadeOut_.15s_ease] max-h-[calc(100dvh-2rem)] overflow-y-auto',
       className)} {...props}>
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/15 bg-white/10 text-emerald-100/80 transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300/70" aria-label="Close dialog">
+      <DialogPrimitive.Close className="absolute right-4 top-4 grid size-9 place-items-center rounded-lg text-[#8a9791] transition hover:bg-[#eef3f0] hover:text-[#12211b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00684a]/40" aria-label="Close dialog">
         <X className="size-4" />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
@@ -34,7 +34,7 @@ const DialogTitle = React.forwardRef(({ className, ...props }, ref) => (
 ));
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 const DialogDescription = React.forwardRef(({ className, ...props }, ref) => (
-  <DialogPrimitive.Description ref={ref} className={cn('text-sm text-emerald-100/60', className)} {...props} />
+  <DialogPrimitive.Description ref={ref} className={cn('text-sm text-[#5c6b66]', className)} {...props} />
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 export { Dialog, DialogPortal, DialogOverlay, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription };

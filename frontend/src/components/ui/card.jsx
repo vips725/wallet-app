@@ -1,15 +1,15 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-// shadcn/ui card — frosted glass
+// shadcn/ui card — Moneta theme (white surface, 1px border)
 const Card = React.forwardRef(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn('rounded-[24px] border border-white/15 bg-white/[.08] text-emerald-50 shadow-[0_20px_50px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.18)] backdrop-blur-xl', className)} {...props} />
+  <div ref={ref} className={cn('rounded-2xl border border-[#dde5e0] bg-white text-[#12211b] shadow-[0_1px_2px_rgba(18,33,27,.06)]', className)} {...props} />
 ));
 Card.displayName = 'Card';
 const CardHeader = React.forwardRef(({ className, ...props }, ref) => (<div ref={ref} className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />));
 CardHeader.displayName = 'CardHeader';
 const CardTitle = React.forwardRef(({ className, ...props }, ref) => (<div ref={ref} className={cn('text-lg font-semibold leading-none tracking-tight', className)} {...props} />));
 CardTitle.displayName = 'CardTitle';
-const CardDescription = React.forwardRef(({ className, ...props }, ref) => (<div ref={ref} className={cn('text-sm text-emerald-100/60', className)} {...props} />));
+const CardDescription = React.forwardRef(({ className, ...props }, ref) => (<div ref={ref} className={cn('text-sm text-[#5c6b66]', className)} {...props} />));
 CardDescription.displayName = 'CardDescription';
 const CardContent = React.forwardRef(({ className, ...props }, ref) => (<div ref={ref} className={cn('p-6 pt-0', className)} {...props} />));
 CardContent.displayName = 'CardContent';
